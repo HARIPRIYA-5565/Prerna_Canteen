@@ -534,9 +534,7 @@ export default function CanteenForm() {
 
             <div className="section">
                 <h2>
-                    Kya canteen par anya khadya
-                    padarth packed SHG dwara nirmit
-                    ki bhi bikri ki ja rahi hai?
+                    Are any other packaged food products manufactured by SHGs also being sold at the canteen?
                 </h2>
 
                 <select
@@ -553,15 +551,15 @@ export default function CanteenForm() {
                 {packedFood === "Yes" && (
                     <div className="productGrid">
                         {[
-                            "Masala",
-                            "Tel",
+                            "Spices",
+                            "Edible Oil",
                             "Chips",
                             "Papad",
-                            "Achaar",
-                            "Mithai",
-                            "Biscuit",
+                            "Pickle",
+                            "Sweets",
+                            "Biscuits",
                             "Namkeen",
-                            "Other",
+                            "Others"
                         ].map((item) => (
                             <label key={item}>
                                 <input
@@ -584,8 +582,7 @@ export default function CanteenForm() {
 
             <div className="section">
                 <h2>
-                    Kya aapne canteen se koi
-                    prashikshan prapt kiya hai?
+                    Have you received any training related to operating or managing the canteen?
                 </h2>
 
                 <select
