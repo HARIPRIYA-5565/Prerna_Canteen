@@ -1,11 +1,12 @@
-import LocationForm from "./Components/LocationForrm";
-import CanteenForm from "./Components/canteen/CanteenForm";
-
+// import LocationForm from "./Components/LocationForrm";
+// import CanteenForm from "./Components/canteen/CanteenForm";
+import CanteenForm from "./Components/FlowPage";
 
 function App() {
   return (
     <div>
-      <LocationForm />
+      {/* <LocationForm />
+      <CanteenForm /> */}
       <CanteenForm />
     </div>
   );
