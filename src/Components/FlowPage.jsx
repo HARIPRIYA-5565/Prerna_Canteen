@@ -351,12 +351,42 @@ export default function CanteenForm() {
                     />
                 )}
 
+                {/* Type Of Food - For ALL Canteens */}
+
+                <div className="fieldGroup">
+                    <label>Type Of Food</label>
+
+                    <select
+                        value={foodType}
+                        onChange={(e) => setFoodType(e.target.value)}
+                    >
+                        <option value="">Select Food Type</option>
+                        <option>Breakfast</option>
+                        <option>Lunch</option>
+                        <option>Dinner</option>
+                        <option>Tea & Snacks</option>
+                        <option>Fast Food</option>
+                        <option>Beverages</option>
+                        <option>Others</option>
+                    </select>
+
+                    {foodType === "Others" && (
+                        <input
+                            placeholder="Enter Food Type"
+                            value={otherFoodType}
+                            onChange={(e) =>
+                                setOtherFoodType(e.target.value)
+                            }
+                        />
+                    )}
+                </div>
+
                 {canteenType === "Model PC" && (
                     <>
                         <div className="section">
                             <h3>Model PC Details</h3>
 
-                            <label>Type Of Food</label>
+                            {/* <label>Type Of Food</label>
 
                             <select
                                 value={foodType}
@@ -381,7 +411,7 @@ export default function CanteenForm() {
                                         )
                                     }
                                 />
-                            )}
+                            )} */}
 
                             <div className="grid">
                                 <input
@@ -628,42 +658,90 @@ export default function CanteenForm() {
                 Submit
             </button>
             <style>{`.container {
-  max-width: 1300px;
+  max-width: 1400px;
   margin: 30px auto;
-  padding: 25px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0,0,0,.08);
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  font-family: Inter, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1e293b;
 }
 
 .section {
-  margin-top: 25px;
-  padding: 20px;
-  border: 1px solid #eee;
-  border-radius: 10px;
+  margin-bottom: 28px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+}
+
+.section h2,
+.section h3 {
+  margin-bottom: 20px;
+  color: #1e293b;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+ 
 }
 
-input,
-select {
-  width: 100%;
-  padding: 10px;
-  margin-top: 6px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
 }
 
 label {
+  font-size: 14px;
   font-weight: 600;
+  color: #374151;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+  margin-top: 15px;
+}
+
+input:hover,
+select:hover {
+  border-color: #2563eb;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+}
+
+input[readonly] {
+  background: #f3f4f6;
+  cursor: not-allowed;
 }
 
 .memberSection {
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
 .chips {
@@ -677,10 +755,10 @@ label {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #1976d2;
+  background: #2563eb;
   color: white;
+  border-radius: 50px;
   padding: 8px 14px;
-  border-radius: 25px;
 }
 
 .chip button {
@@ -692,26 +770,58 @@ label {
 }
 
 .productGrid {
+  margin-top: 20px;
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  margin-top: 15px;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+}
+
+.productGrid label {
+  display: flex;
+  align-items: center;
   gap: 10px;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+}
+
+.productGrid input[type="checkbox"] {
+  width: auto;
+  height: auto;
 }
 
 .uploadBox {
-  margin-top: 20px;
+  margin-top: 25px;
+}
+
+.uploadBox input[type="file"] {
+  padding: 12px;
+  height: auto;
 }
 
 .submitBtn {
   width: 100%;
-  margin-top: 25px;
-  padding: 14px;
+  height: 54px;
   border: none;
-  border-radius: 10px;
-  background: #28a745;
+  border-radius: 12px;
+  background: #16a34a;
   color: white;
   font-size: 16px;
+  font-weight: 600;
+  margin-top: 30px;
   cursor: pointer;
+  transition: .25s;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22,163,74,.25);
+}
+
+.submitBtn:active {
+  transform: scale(.98);
 }`}</style>
         </div>
     );
